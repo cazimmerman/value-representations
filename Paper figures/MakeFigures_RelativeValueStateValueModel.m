@@ -11,7 +11,7 @@ if ~isfolder(output_dir)
     mkdir(output_dir)
 end
 close_after_save = true;
-save_fig = @(name) save_figure(output_dir,name,close_after_save);
+save_fig = @(name,varargin) save_figure(output_dir,name,close_after_save,varargin{:});
 panel_pos = [1 4 1:3];
 
 cutoff = 0.01+1E-10;
@@ -27,7 +27,7 @@ end
 % NOTE: "Contra" and "Ipsi" labels are flipped in the .mat file when
 %       compared to the figure captions and manuscript text. The figures
 %       and manuscript text are correct (see Methods section for details).
-%% Statistics for Fig. 3d, 3e, Extended Data Fig. 7e
+%% Statistics for Fig. 3d, 3e, Extended Data Fig. 6e
 
 rk = EncodingModelOutput.region_key;
 rid = EncodingModelOutput.region_id;
@@ -38,8 +38,8 @@ StatsTbl = add_chi2_rows(StatsTbl,'3e',rk,rid,EncodingModelOutput.pvalues.AllKer
 
 dr2 = EncodingModelOutput.delta_r2.AllKernels.remove_StateValue;
 [p,Z] = ranksum_z(dr2(rid==7),dr2(rid==8));
-StatsTbl(end+1,:) = stats_row('ED7e',[rk{7},' vs. ',rk{8}],'Mann–Whitney U test (normal approximation)',[sum(rid==7) sum(rid==8)],Z,p);
-%% Fig. 3d, 3e, Extended Data Fig. 7a, 7b, 7d, 7e
+StatsTbl(end+1,:) = stats_row('ED6e',[rk{7},' vs. ',rk{8}],'Mann–Whitney U test (normal approximation)',[sum(rid==7) sum(rid==8)],Z,p);
+%% Fig. 3d, 3e, Extended Data Fig. 6a, 6b, 6d, 6e
 
 c = 1:length(EncodingModelOutput.region_key);
 cmap = region_cmap();
@@ -48,30 +48,30 @@ legendvals = region_legend_labels(EncodingModelOutput,c);
 bar_panel = @(pos,pvals,ylimits,yticklist,xlimits,ttl) region_bar_panel(pos,pvals,EncodingModelOutput,cutoff,xvals,cmap,ylimits,yticklist,xlimits,ttl);
 box_panel = @(pos,dr2,ttl) region_box_panel(pos,dr2,EncodingModelOutput,xvals,cmap,ttl);
 
-disp('Generating Fig. 3d/Extended Data Fig. 7a ...')
+disp('Generating Fig. 3d/Extended Data Fig. 6a ...')
 new_figure(1000,500)
-bar_panel(panel_pos,EncodingModelOutput.pvalues.AllKernels.remove_RelativeValue,[0 20],0:5:50,[0 13],['Fig. 3d/Extended Data Fig. 7a',char(10),'Relative Value'])
+src = bar_panel(panel_pos,EncodingModelOutput.pvalues.AllKernels.remove_RelativeValue,[0 20],0:5:50,[0 13],['Fig. 3d/Extended Data Fig. 6a',char(10),'Relative Value']);
 region_legend_panel(cmap,legendvals,1:10)
-save_fig('Fig_3d_Fig_ED7a')
+save_fig('Fig_3d_Fig_ED6a',src)
 
-disp('Generating Extended Data Fig. 7b ...')
+disp('Generating Extended Data Fig. 6b ...')
 new_figure(1000,500)
-box_panel(panel_pos,EncodingModelOutput.delta_r2.AllKernels.remove_RelativeValue,['Extended Data Fig. 7b',char(10),'Relative Value'])
+src = box_panel(panel_pos,EncodingModelOutput.delta_r2.AllKernels.remove_RelativeValue,['Extended Data Fig. 6b',char(10),'Relative Value']);
 region_legend_panel(cmap,legendvals,1:10)
-save_fig('Fig_ED7b')
+save_fig('Fig_ED6b',src)
 
-disp('Generating Fig. 3e/Extended Data Fig. 7d ...')
+disp('Generating Fig. 3e/Extended Data Fig. 6d ...')
 new_figure(1000,500)
-bar_panel(panel_pos,EncodingModelOutput.pvalues.AllKernels.remove_StateValue,[0 40],0:10:50,[0 13],['Fig. 3e/Extended Data Fig. 7d',char(10),'State Value'])
+src = bar_panel(panel_pos,EncodingModelOutput.pvalues.AllKernels.remove_StateValue,[0 40],0:10:50,[0 13],['Fig. 3e/Extended Data Fig. 6d',char(10),'State Value']);
 region_legend_panel(cmap,legendvals,1:10)
-save_fig('Fig_3e_Fig_ED7d')
+save_fig('Fig_3e_Fig_ED6d',src)
 
-disp('Generating Extended Data Fig. 7e ...')
+disp('Generating Extended Data Fig. 6e ...')
 new_figure(1000,500)
-box_panel(panel_pos,EncodingModelOutput.delta_r2.AllKernels.remove_StateValue,['Extended Data Fig. 7e',char(10),'State Value'])
+src = box_panel(panel_pos,EncodingModelOutput.delta_r2.AllKernels.remove_StateValue,['Extended Data Fig. 6e',char(10),'State Value']);
 region_legend_panel(cmap,legendvals,1:10)
-save_fig('Fig_ED7e')
-%% Extended Data Fig. 7n, 7o
+save_fig('Fig_ED6e',src)
+%% Extended Data Fig. 6n, 6o
 
 c = 1:length(EncodingModelOutput.region_key);
 cmap = region_cmap();
@@ -79,18 +79,18 @@ xvals = [1,2,3,4,6,7,8,9,11,12];
 legendvals = region_legend_labels(EncodingModelOutput,c);
 bar_panel = @(pos,pvals,ylimits,yticklist,xlimits,ttl) region_bar_panel(pos,pvals,EncodingModelOutput,cutoff,xvals,cmap,ylimits,yticklist,xlimits,ttl);
 
-disp('Generating Extended Data Fig. 7n ...')
+disp('Generating Extended Data Fig. 6n ...')
 new_figure(1000,500)
-bar_panel(panel_pos,EncodingModelOutput.pvalues.AllKernels.remove_StateValue_Q_total,[0 40],0:10:50,[5 10],['Extended Data Fig. 7n',char(10),'Q^{contra} + Q^{ipsi}'])
+src = bar_panel(panel_pos,EncodingModelOutput.pvalues.AllKernels.remove_StateValue_Q_total,[0 40],0:10:50,[5 10],['Extended Data Fig. 6n',char(10),'Q^{contra} + Q^{ipsi}']);
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_ED7n')
+save_fig('Fig_ED6n',src)
 
-disp('Generating Extended Data Fig. 7o ...')
+disp('Generating Extended Data Fig. 6o ...')
 new_figure(1000,500)
-bar_panel(panel_pos,EncodingModelOutput.pvalues.AllKernels.remove_StateValue_Q_total_weighted,[0 40],0:10:50,[5 10],['Extended Data Fig. 7o',char(10),'P(contra)*Q^{contra} + P(ipsi)*Q^{ipsi}'])
+src = bar_panel(panel_pos,EncodingModelOutput.pvalues.AllKernels.remove_StateValue_Q_total_weighted,[0 40],0:10:50,[5 10],['Extended Data Fig. 6o',char(10),'P(contra)*Q^{contra} + P(ipsi)*Q^{ipsi}']);
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_ED7o')
-%% Extended Data Fig. 8e, 8f, 8g
+save_fig('Fig_ED6o',src)
+%% Extended Data Fig. 7e, 7f, 7g
 
 c = 1:length(EncodingModelOutput.region_key);
 cmap = region_cmap();
@@ -98,69 +98,69 @@ legendvals = region_legend_labels(EncodingModelOutput,c);
 alphas = EncodingModelOutput.learning_rate.alpha_reward.R2.alphas;
 gammas = EncodingModelOutput.learning_rate.gamma_forget.R2.gammas;
 
-disp('Generating Extended Data Fig. 8e (top) ...')
+disp('Generating Extended Data Fig. 7e (top) ...')
 new_figure(1000,500)
 pl = curve_stats(EncodingModelOutput,'alpha_reward','remove_StateValue',c,'corrected');
-curve_panel(panel_pos,alphas,pl,cmap,'α_{reward}','Corrected ΔR^2 (%)',['Extended Data Fig. 8e, top',char(10),'Relative value'])
+curve_panel(panel_pos,alphas,pl,cmap,'α_{reward}','Corrected ΔR^2 (%)',['Extended Data Fig. 7e, top',char(10),'Relative value'])
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_ED8e_top')
+save_fig('Fig_ED7e_top')
 
-disp('Generating Extended Data Fig. 8e (middle) ...')
+disp('Generating Extended Data Fig. 7e (middle) ...')
 new_figure(1000,500)
 pl = curve_stats(EncodingModelOutput,'alpha_reward','remove_StateValue',c,'real');
-curve_panel(panel_pos,alphas,pl,cmap,'α_{reward}','Real ΔR^2 (%)',['Extended Data Fig. 8e, middle',char(10),'Relative value'])
+curve_panel(panel_pos,alphas,pl,cmap,'α_{reward}','Real ΔR^2 (%)',['Extended Data Fig. 7e, middle',char(10),'Relative value'])
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_ED8e_middle')
+save_fig('Fig_ED7e_middle')
 
-disp('Generating Extended Data Fig. 8e (bottom) ...')
+disp('Generating Extended Data Fig. 7e (bottom) ...')
 new_figure(1000,500)
 pl = curve_stats(EncodingModelOutput,'alpha_reward','remove_StateValue',c,'null');
-curve_panel(panel_pos,alphas,pl,cmap,'α_{reward}','Null ΔR^2 (%)',['Extended Data Fig. 8e, bottom',char(10),'Relative value'])
+curve_panel(panel_pos,alphas,pl,cmap,'α_{reward}','Null ΔR^2 (%)',['Extended Data Fig. 7e, bottom',char(10),'Relative value'])
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_ED8e_bottom')
+save_fig('Fig_ED7e_bottom')
 
-disp('Generating Extended Data Fig. 8f (top) ...')
+disp('Generating Extended Data Fig. 7f (top) ...')
 new_figure(1000,500)
 pl = curve_stats(EncodingModelOutput,'alpha_reward','remove_RelativeValue',c,'corrected');
-curve_panel(panel_pos,alphas,pl,cmap,'α_{reward}','Corrected ΔR^2 (%)',['Extended Data Fig. 8f, top',char(10),'State value'])
+curve_panel(panel_pos,alphas,pl,cmap,'α_{reward}','Corrected ΔR^2 (%)',['Extended Data Fig. 7f, top',char(10),'State value'])
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_ED8f_top')
+save_fig('Fig_ED7f_top')
 
-disp('Generating Extended Data Fig. 8f (middle) ...')
+disp('Generating Extended Data Fig. 7f (middle) ...')
 new_figure(1000,500)
 pl = curve_stats(EncodingModelOutput,'alpha_reward','remove_RelativeValue',c,'real');
-curve_panel(panel_pos,alphas,pl,cmap,'α_{reward}','Real ΔR^2 (%)',['Extended Data Fig. 8f, middle',char(10),'State value'])
+curve_panel(panel_pos,alphas,pl,cmap,'α_{reward}','Real ΔR^2 (%)',['Extended Data Fig. 7f, middle',char(10),'State value'])
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_ED8f_middle')
+save_fig('Fig_ED7f_middle')
 
-disp('Generating Extended Data Fig. 8f (bottom) ...')
+disp('Generating Extended Data Fig. 7f (bottom) ...')
 new_figure(1000,500)
 pl = curve_stats(EncodingModelOutput,'alpha_reward','remove_RelativeValue',c,'null');
-curve_panel(panel_pos,alphas,pl,cmap,'α_{reward}','Null ΔR^2 (%)',['Extended Data Fig. 8f, bottom',char(10),'State value'])
+curve_panel(panel_pos,alphas,pl,cmap,'α_{reward}','Null ΔR^2 (%)',['Extended Data Fig. 7f, bottom',char(10),'State value'])
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_ED8f_bottom')
+save_fig('Fig_ED7f_bottom')
 
-disp('Generating Extended Data Fig. 8g (top) ...')
+disp('Generating Extended Data Fig. 7g (top) ...')
 new_figure(1000,500)
 pl = curve_stats(EncodingModelOutput,'gamma_forget','remove_StateValue',c,'corrected');
-curve_panel(panel_pos,gammas,pl,cmap,'γ_{forget}','Corrected ΔR^2 (%)',['Extended Data Fig. 8g, top',char(10),'Relative value'])
+curve_panel(panel_pos,gammas,pl,cmap,'γ_{forget}','Corrected ΔR^2 (%)',['Extended Data Fig. 7g, top',char(10),'Relative value'])
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_ED8g_top')
+save_fig('Fig_ED7g_top')
 
-disp('Generating Extended Data Fig. 8g (middle) ...')
+disp('Generating Extended Data Fig. 7g (middle) ...')
 new_figure(1000,500)
 pl = curve_stats(EncodingModelOutput,'gamma_forget','remove_StateValue',c,'real');
-curve_panel(panel_pos,gammas,pl,cmap,'γ_{forget}','Real ΔR^2 (%)',['Extended Data Fig. 8g, middle',char(10),'Relative value'])
+curve_panel(panel_pos,gammas,pl,cmap,'γ_{forget}','Real ΔR^2 (%)',['Extended Data Fig. 7g, middle',char(10),'Relative value'])
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_ED8g_middle')
+save_fig('Fig_ED7g_middle')
 
-disp('Generating Extended Data Fig. 8g (bottom) ...')
+disp('Generating Extended Data Fig. 7g (bottom) ...')
 new_figure(1000,500)
 pl = curve_stats(EncodingModelOutput,'gamma_forget','remove_StateValue',c,'null');
-curve_panel(panel_pos,gammas,pl,cmap,'γ_{forget}','Null ΔR^2 (%)',['Extended Data Fig. 8g, bottom',char(10),'Relative value'])
+curve_panel(panel_pos,gammas,pl,cmap,'γ_{forget}','Null ΔR^2 (%)',['Extended Data Fig. 7g, bottom',char(10),'Relative value'])
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_ED8g_bottom')
-%% Atlas visualizations (Fig. 3h, 3i, Extended Data Fig. 7c, 7f, 7k, 7l)
+save_fig('Fig_ED7g_bottom')
+%% Atlas visualizations (Fig. 3h, 3i, Extended Data Fig. 6c, 6f, 6k, 6l)
 filename = [atlas_dir,'\allen_subdivisions.tif'];
 warning('off','all')
 tstack  = Tiff(filename);
@@ -204,40 +204,40 @@ ACA = atlas==900;
 
 pct_sig = @(pv) cellfun(@(x) sum(x<=0.01001)./numel(x)*100,pv);
 
-% Fig. 3h + Extended Data Fig. 7c, 7k (Relative Value)
+% Fig. 3h + Extended Data Fig. 6c, 6k (Relative Value)
 cmap = cbrewer('seq','Reds',1000,'spline');
 
-disp('Generating Fig. 3h/Extended Data Fig. 7c ...')
+disp('Generating Fig. 3h/Extended Data Fig. 6c ...')
 new_figure(2000,500)
 colors = metric_to_colors(pct_sig(Data.pvalues.remove_RelativeValue),Data.count,30,cmap);
 cb = struct('Ticks',[0 .5 1],'TickLabels',{{'0','15','30'}},'Label','Significant (%)');
-draw_atlas_row(planes,atlas,brainoutline,ACA,Data,colors,cmap,cb,['Fig. 3h/Extended Data Fig. 7c',char(10),'Relative Value']);
-save_fig('Fig_3h_Fig_ED7c')
+draw_atlas_row(planes,atlas,brainoutline,ACA,Data,colors,cmap,cb,['Fig. 3h/Extended Data Fig. 6c',char(10),'Relative Value']);
+save_fig('Fig_3h_Fig_ED6c')
 
-disp('Generating Extended Data Fig. 7k ...')
+disp('Generating Extended Data Fig. 6k ...')
 new_figure(2000,500)
 colors = metric_to_colors(cellfun(@mean,Data.deltaR2.remove_RelativeValue)*100,Data.count,0.1,cmap);
 cb = struct('Ticks',[0 .5 1],'TickLabels',{{'0','0.05','0.1'}},'Label','Corrected ΔR^2 (%)');
-draw_atlas_row(planes,atlas,brainoutline,ACA,Data,colors,cmap,cb,['Extended Data Fig. 7k',char(10),'Relative Value']);
-save_fig('Fig_ED7k')
+draw_atlas_row(planes,atlas,brainoutline,ACA,Data,colors,cmap,cb,['Extended Data Fig. 6k',char(10),'Relative Value']);
+save_fig('Fig_ED6k')
 
-% Fig. 3i + Extended Data Fig. 7f, 7l (State Value)
+% Fig. 3i + Extended Data Fig. 6f, 6l (State Value)
 cmap = cbrewer('seq','Blues',1000,'spline');
 
-disp('Generating Fig. 3i/Extended Data Fig. 7f ...')
+disp('Generating Fig. 3i/Extended Data Fig. 6f ...')
 new_figure(2000,500)
 colors = metric_to_colors(pct_sig(Data.pvalues.remove_StateValue),Data.count,50,cmap);
 cb = struct('Ticks',[0 .5 1],'TickLabels',{{'0','25','50'}},'Label','Significant (%)');
-draw_atlas_row(planes,atlas,brainoutline,ACA,Data,colors,cmap,cb,['Fig. 3i/Extended Data Fig. 7f',char(10),'State Value']);
-save_fig('Fig_3i_Fig_ED7f')
+draw_atlas_row(planes,atlas,brainoutline,ACA,Data,colors,cmap,cb,['Fig. 3i/Extended Data Fig. 6f',char(10),'State Value']);
+save_fig('Fig_3i_Fig_ED6f')
 
-disp('Generating Extended Data Fig. 7l ...')
+disp('Generating Extended Data Fig. 6l ...')
 new_figure(2000,500)
 colors = metric_to_colors(cellfun(@mean,Data.deltaR2.remove_StateValue)*100,Data.count,0.1,cmap);
 cb = struct('Ticks',[0 .5 1],'TickLabels',{{'0','0.05','0.1'}},'Label','Corrected ΔR^2 (%)');
-draw_atlas_row(planes,atlas,brainoutline,ACA,Data,colors,cmap,cb,['Extended Data Fig. 7l',char(10),'State Value']);
-save_fig('Fig_ED7l')
-%% Extended Data Fig. 7g, 7h
+draw_atlas_row(planes,atlas,brainoutline,ACA,Data,colors,cmap,cb,['Extended Data Fig. 6l',char(10),'State Value']);
+save_fig('Fig_ED6l')
+%% Extended Data Fig. 6g, 6h
 
 cmap = [[86 138 66]/255; ...
         [255 120 0]/255;...
@@ -263,48 +263,18 @@ for i = 1:length(c)
     legendvals{i} = [abbrevs{i},' (',num2str(C),'/',num2str(A),'/',num2str(B),')'];
 end
 
-disp('Generating Extended Data Fig. 7g ...')
+disp('Generating Extended Data Fig. 6g ...')
 new_figure(1000,500)
-subplot(panel_pos(1),panel_pos(2),panel_pos(3:end));
-hold on
-axis square
-for i = 1:length(c)
-    vals = EncodingModelOutput.delta_r2.AllKernels.remove_RelativeValue(in_region(i))*100;
-    if length(vals)>=5
-        simpleboxplot(xvals(i),vals,cmap(Data.group(c(i)),:));
-    end
-end
-xlim([0 xvals(end)+1]); xticks(xvals)
-ylabel('Corrected ΔR^2 (%)'); ylim([-.1 .3]); yticks(-.1:.1:.3);
-xticklabels(abbrevs)
-xtickangle(90)
-title(['Extended Data Fig. 7g',char(10),'Relative Value'])
-style_axes(true)
-hold off
+src = subcompartment_box_panel(panel_pos,EncodingModelOutput.delta_r2.AllKernels.remove_RelativeValue,in_region,c,Data,xvals,cmap,abbrevs,[-.1 .3],-.1:.1:.3,['Extended Data Fig. 6g',char(10),'Relative Value']);
 subcompartment_legend(cmap,Data,c,ddd,legendvals)
-save_fig('Fig_ED7g')
+save_fig('Fig_ED6g',src)
 
-disp('Generating Extended Data Fig. 7h ...')
+disp('Generating Extended Data Fig. 6h ...')
 new_figure(1000,500)
-subplot(panel_pos(1),panel_pos(2),panel_pos(3:end));
-hold on
-axis square
-for i = 1:length(c)
-    vals = EncodingModelOutput.delta_r2.AllKernels.remove_StateValue(in_region(i))*100;
-    if length(vals)>=5
-        simpleboxplot(xvals(i),vals,cmap(Data.group(c(i)),:));
-    end
-end
-xlim([0 xvals(end)+1]); xticks(xvals)
-ylabel('Corrected ΔR^2 (%)'); ylim([-.1 .3]); yticks(-.1:.1:.3);
-xticklabels(abbrevs)
-xtickangle(90)
-title(['Extended Data Fig. 7h',char(10),'State Value'])
-style_axes(true)
-hold off
+src = subcompartment_box_panel(panel_pos,EncodingModelOutput.delta_r2.AllKernels.remove_StateValue,in_region,c,Data,xvals,cmap,abbrevs,[-.1 .3],-.1:.1:.3,['Extended Data Fig. 6h',char(10),'State Value']);
 subcompartment_legend(cmap,Data,c,ddd,legendvals)
-save_fig('Fig_ED7h')
-%% Fig. 3j, Extended Data Fig. 7m
+save_fig('Fig_ED6h',src)
+%% Fig. 3j, Extended Data Fig. 6m
 
 idx = find(EncodingModelOutput.region_id==7);
 ML = EncodingModelOutput.cluster_locations.ML(idx);
@@ -320,22 +290,24 @@ StateValue = EncodingModelOutput.pvalues.AllKernels.remove_StateValue(idx)<=cuto
 bins = 1:.25:3;
 B = bin_values(ML,bins,ActionValue);
 C = bin_values(ML,bins,StateValue);
+src_3j = [{'Value','Bin','Neurons significant','Neurons not significant'}; sig_source_rows('ML',bins,B,C)];
 [p,x2] = cellfun(@pct_sig_p,B,C);
 StatsTbl = add_bin_rows(StatsTbl,'3j, left','χ2 test',bins,cellfun(@numel,B),x2,p);
 disp('Generating Fig. 3j (left) ...')
 new_figure(500,500)
 binned_panel([1 1 1],bins(1:end-1)+.125,B,C,cmap,binom_err,setLabel,[1 3],1:.5:3,[0 60],0:20:60,'Coordinate (mm)','Significant (%)',['Fig. 3j, left',char(10),'Medial-Lateral'])
-save_fig('Fig_3j_left')
+save_fig('Fig_3j_left',src_3j)
 
 bins = 2.25:.5:5.75;
 B = bin_values(DV,bins,ActionValue);
 C = bin_values(DV,bins,StateValue);
+src_3j = [{'Value','Bin','Neurons significant','Neurons not significant'}; sig_source_rows('DV',bins,B,C)];
 [p,x2] = cellfun(@pct_sig_p,B,C);
 StatsTbl = add_bin_rows(StatsTbl,'3j, right','χ2 test',bins,cellfun(@numel,B),x2,p);
 disp('Generating Fig. 3j (right) ...')
 new_figure(500,500)
 binned_panel([1 1 1],bins(1:end-1)+.25,B,C,cmap,binom_err,setLabel,[2 6],2:1:6,[0 60],0:20:60,'Coordinate (mm)','Significant (%)',['Fig. 3j, right',char(10),'Dorsal-Ventral'])
-save_fig('Fig_3j_right')
+save_fig('Fig_3j_right',src_3j)
 
 ActionValue = EncodingModelOutput.delta_r2.AllKernels.remove_RelativeValue(idx);
 StateValue = EncodingModelOutput.delta_r2.AllKernels.remove_StateValue(idx);
@@ -343,22 +315,24 @@ StateValue = EncodingModelOutput.delta_r2.AllKernels.remove_StateValue(idx);
 bins = 1:.25:3;
 B = bin_values(ML,bins,ActionValue);
 C = bin_values(ML,bins,StateValue);
+src_6m = [{'Value','Bin','Corrected ΔR2 (%)'}; dr2_source_rows('ML',bins,B,C)];
 [p,Z] = cellfun(@(b,c) ranksum_z(c,b),B,C);
-StatsTbl = add_bin_rows(StatsTbl,'ED7m, left','Mann–Whitney U test (normal approximation)',bins,cellfun(@numel,B),Z,p);
-disp('Generating Extended Data Fig. 7m (left) ...')
+StatsTbl = add_bin_rows(StatsTbl,'ED6m, left','Mann–Whitney U test (normal approximation)',bins,cellfun(@numel,B),Z,p);
+disp('Generating Extended Data Fig. 6m (left) ...')
 new_figure(500,500)
-binned_panel([1 1 1],bins(1:end-1)+.125,B,C,cmap,sem,setLabel,[1 3],1:.5:3,[-.05 .15],-.05:.05:.15,'Coordinate (mm)','Corrected ΔR^2 (%)',['Extended Data Fig. 7m, left',char(10),'Medial-Lateral'])
-save_fig('Fig_ED7m_left')
+binned_panel([1 1 1],bins(1:end-1)+.125,B,C,cmap,sem,setLabel,[1 3],1:.5:3,[-.05 .15],-.05:.05:.15,'Coordinate (mm)','Corrected dR^2 (%)',['Extended Data Fig. 6m, left',char(10),'Medial-Lateral'])
+save_fig('Fig_ED6m_left',src_6m)
 
 bins = 2.25:.5:5.75;
 B = bin_values(DV,bins,ActionValue);
 C = bin_values(DV,bins,StateValue);
+src_6m = [{'Value','Bin','Corrected ΔR2 (%)'}; dr2_source_rows('DV',bins,B,C)];
 [p,Z] = cellfun(@(b,c) ranksum_z(c,b),B,C);
-StatsTbl = add_bin_rows(StatsTbl,'ED7m, right','Mann–Whitney U test (normal approximation)',bins,cellfun(@numel,B),Z,p);
-disp('Generating Extended Data Fig. 7m (right) ...')
+StatsTbl = add_bin_rows(StatsTbl,'ED6m, right','Mann–Whitney U test (normal approximation)',bins,cellfun(@numel,B),Z,p);
+disp('Generating Extended Data Fig. 6m (right) ...')
 new_figure(500,500)
-binned_panel([1 1 1],bins(1:end-1)+.25,B,C,cmap,sem,setLabel,[2 6],2:1:6,[-.05 .15],-.05:.05:.15,'DV coordinate (mm)','Corrected ΔR^2 (%)',['Extended Data Fig. 7m, right',char(10),'Dorsal-Ventral'])
-save_fig('Fig_ED7m_right')
+binned_panel([1 1 1],bins(1:end-1)+.25,B,C,cmap,sem,setLabel,[2 6],2:1:6,[-.05 .15],-.05:.05:.15,'DV coordinate (mm)','Corrected dR^2 (%)',['Extended Data Fig. 6m, right',char(10),'Dorsal-Ventral'])
+save_fig('Fig_ED6m_right',src_6m)
 %% Stats table
 
 StatsTbl{:,5} = round(StatsTbl{:,5},2);
@@ -377,8 +351,15 @@ function new_figure(w,h)
     figure('Position',[100 100 w h])
 end
 
-function save_figure(folder,name,close_after)
+function save_figure(folder,name,close_after,source)
     saveas(gcf,[folder,'/',name],'png')
+    if nargin > 3
+        if istable(source)
+            writetable(source,[folder,'/Source_',name,'.csv'])
+        else
+            writecell(source,[folder,'/Source_',name,'.csv'])
+        end
+    end
     if close_after
         close(gcf)
     end
@@ -458,16 +439,23 @@ function subcompartment_legend(cmap,Data,c,ddd,legendvals)
     hold off
 end
 
-function region_bar_panel(pos,pvals,ES,cutoff,xvals,cmap,ylimits,yticklist,xlimits,ttl)
+function source = region_bar_panel(pos,pvals,ES,cutoff,xvals,cmap,ylimits,yticklist,xlimits,ttl)
     a = pvals;
     b = ES.region_id;
     c = 1:length(ES.region_key);
     ccc = nan(size(c));
     ddd = nan(size(c));
+    nsig = nan(size(c));
     for i = 1:length(c)
-        ccc(i) = sum(a(b==c(i))<=cutoff)/length(a(b==c(i)));
+        nsig(i) = sum(a(b==c(i))<=cutoff);
         ddd(i) = length(a(b==c(i)));
+        ccc(i) = nsig(i)/ddd(i);
     end
+    nnot = ddd-nsig;
+    keys = ES.region_key(:);
+    shown = find(xvals>=xlimits(1) & xvals<=xlimits(2));
+    source = table(keys(shown),nsig(shown)',nnot(shown)', ...
+        'VariableNames',{'Region','Neurons significant','Neurons not significant'});
     subplot(pos(1),pos(2),pos(3:end))
     hold on
     axis square
@@ -489,17 +477,56 @@ function region_bar_panel(pos,pvals,ES,cutoff,xvals,cmap,ylimits,yticklist,xlimi
     hold off
 end
 
-function region_box_panel(pos,dr2,ES,xvals,cmap,ttl)
+function source = region_box_panel(pos,dr2,ES,xvals,cmap,ttl)
     subplot(pos(1),pos(2),pos(3:end))
     hold on
     axis square
-    for i = 1:length(ES.region_key)
+    xlimits = [0 13];
+    nregions = length(ES.region_key);
+    sorted_vals = cell(1,nregions);
+    for i = 1:nregions
         vals = dr2(find(ES.region_id==i))*100;
         simpleboxplot(xvals(i),vals,cmap(i,:));
+        sorted_vals{i} = sort(vals(:),'descend');
     end
-    xlim([0 13]); xticks(xvals)
+    shown = find(xvals>=xlimits(1) & xvals<=xlimits(2));
+    source = cell(max(cellfun(@numel,sorted_vals(shown)))+1,numel(shown));
+    for j = 1:numel(shown)
+        source{1,j} = ES.region_key{shown(j)};
+        source(2:numel(sorted_vals{shown(j)})+1,j) = num2cell(sorted_vals{shown(j)});
+    end
+    xlim(xlimits); xticks(xvals)
     ylabel('Corrected ΔR^2 (%)'); ylim([-.05 .15]); yticks(-.1:.05:.3);
     xticklabels(ES.region_key)
+    xtickangle(90)
+    title(ttl)
+    style_axes(true)
+    hold off
+end
+
+function source = subcompartment_box_panel(pos,dr2,in_region,c,Data,xvals,cmap,abbrevs,ylimits,yticklist,ttl)
+    subplot(pos(1),pos(2),pos(3:end));
+    hold on
+    axis square
+    sorted_vals = cell(1,length(c));
+    plotted = false(1,length(c));
+    for i = 1:length(c)
+        vals = dr2(in_region(i))*100;
+        if length(vals)>=5
+            simpleboxplot(xvals(i),vals,cmap(Data.group(c(i)),:));
+            sorted_vals{i} = sort(vals(:),'descend');
+            plotted(i) = true;
+        end
+    end
+    shown = find(plotted);
+    source = cell(max(cellfun(@numel,sorted_vals(shown)))+1,numel(shown));
+    for j = 1:numel(shown)
+        source{1,j} = abbrevs{shown(j)};
+        source(2:numel(sorted_vals{shown(j)})+1,j) = num2cell(sorted_vals{shown(j)});
+    end
+    xlim([0 xvals(end)+1]); xticks(xvals)
+    ylabel('Corrected ΔR^2 (%)'); ylim(ylimits); yticks(yticklist);
+    xticklabels(abbrevs)
     xtickangle(90)
     title(ttl)
     style_axes(true)
@@ -600,6 +627,36 @@ function out = bin_values(coord,bins,vals)
     out = cell(1,length(bins)-1);
     for i = 1:length(bins)-1
         out{i} = vals(find(coord>=bins(i) & coord<bins(i+1)))*100;
+    end
+end
+
+function label = bin_label(dimension,bins,k)
+    label = sprintf('%.2f-%.2f mm %s',bins(k),bins(k+1),dimension);
+end
+
+function rows = sig_source_rows(dimension,bins,B,C)
+    series = {B,C};
+    value_names = {'Relative','State'};
+    rows = cell(0,4);
+    for s = 1:2
+        for k = 1:length(bins)-1
+            nsig = sum(series{s}{k}>0);
+            nnot = numel(series{s}{k})-nsig;
+            rows(end+1,:) = {value_names{s},bin_label(dimension,bins,k),nsig,nnot};
+        end
+    end
+end
+
+function rows = dr2_source_rows(dimension,bins,B,C)
+    series = {B,C};
+    value_names = {'Relative','State'};
+    rows = cell(0,3);
+    for s = 1:2
+        for k = 1:length(bins)-1
+            vals = sort(series{s}{k}(:),'descend');
+            n = numel(vals);
+            rows = [rows; [repmat(value_names(s),n,1) repmat({bin_label(dimension,bins,k)},n,1) num2cell(vals)]];
+        end
     end
 end
 

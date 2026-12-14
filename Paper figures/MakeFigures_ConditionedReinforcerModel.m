@@ -11,7 +11,7 @@ if ~isfolder(output_dir)
     mkdir(output_dir)
 end
 close_after_save = true;
-save_fig = @(name) save_figure(output_dir,name,close_after_save);
+save_fig = @(name,varargin) save_figure(output_dir,name,close_after_save,varargin{:});
 panel_pos = [1 4 1:3];
 
 cutoff = 0.01+1E-10;
@@ -27,7 +27,7 @@ end
 % NOTE: "Contra" and "Ipsi" labels are flipped in the .mat file when
 %       compared to the figure captions and manuscript text. The figures
 %       and manuscript text are correct (see Methods section for details).
-%% Statistics for Fig. 6i, 6j, 6n, 6o, Extended Data Fig. 12b, 12c
+%% Statistics for Fig. 6i, 6j, 6n, 6o, Extended Data Fig. 10b, 10c
 
 rk = EncodingModelOutput.region_key;
 rid = EncodingModelOutput.region_id;
@@ -37,8 +37,8 @@ StatsTbl = add_chi2_rows(StatsTbl,'6i',rk,rid,EncodingModelOutput.pvalues.AllKer
 StatsTbl = add_ranksum_rows(StatsTbl,'6j',rk,rid,EncodingModelOutput.delta_r2.AllKernels.remove_Vcs,pairs_striatum);
 StatsTbl = add_chi2_rows(StatsTbl,'6n',rk,rid,EncodingModelOutput.pvalues.AllKernels.remove_Vchoice,pairs_striatum,cutoff);
 StatsTbl = add_ranksum_rows(StatsTbl,'6o',rk,rid,EncodingModelOutput.delta_r2.AllKernels.remove_Vchoice,pairs_striatum);
-StatsTbl = add_chi2_rows(StatsTbl,'ED12b',rk,rid,EncodingModelOutput.pvalues.AllKernels.remove_PIchoice,pairs_striatum,cutoff);
-StatsTbl = add_ranksum_rows(StatsTbl,'ED12c',rk,rid,EncodingModelOutput.delta_r2.AllKernels.remove_PIchoice,pairs_striatum);
+StatsTbl = add_chi2_rows(StatsTbl,'ED10b',rk,rid,EncodingModelOutput.pvalues.AllKernels.remove_PIchoice,pairs_striatum,cutoff);
+StatsTbl = add_ranksum_rows(StatsTbl,'ED10c',rk,rid,EncodingModelOutput.delta_r2.AllKernels.remove_PIchoice,pairs_striatum);
 
 regions_striatum = 5:8;
 region_row = rid(:)';
@@ -51,7 +51,7 @@ Both  = arrayfun(@(r) sum(region_row==r & sig_cs & sig_ch),regions_striatum);
 
 StatsTbl = add_binomial_rows(StatsTbl,'6n',rk,regions_striatum,N,SigCh,0.01);
 StatsTbl = add_mh_row(StatsTbl,'6i vs. 6n','V(S_{CS+}) vs. V(S_{choice})',N,SigCS,SigCh,Both);
-%% Fig. 6i, 6j, 6n, 6o, Extended Data Fig. 12b, 12c
+%% Fig. 6i, 6j, 6n, 6o, Extended Data Fig. 10b, 10c
 
 c = 1:length(EncodingModelOutput.region_key);
 cmap = region_cmap();
@@ -62,40 +62,40 @@ box_panel = @(pos,dr2,ttl) region_box_panel(pos,dr2,EncodingModelOutput,xvals,cm
 
 disp('Generating Fig. 6i ...')
 new_figure(1000,500)
-bar_panel(panel_pos,EncodingModelOutput.pvalues.AllKernels.remove_Vcs,[0 5],0:1:50,[5 10],['Fig. 6i',char(10),'V(S_{CS+})'])
+src = bar_panel(panel_pos,EncodingModelOutput.pvalues.AllKernels.remove_Vcs,[0 5],0:1:50,[5 10],['Fig. 6i',char(10),'V(S_{CS+})']);
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_6i')
+save_fig('Fig_6i',src)
 
 disp('Generating Fig. 6j ...')
 new_figure(1000,500)
-box_panel(panel_pos,EncodingModelOutput.delta_r2.AllKernels.remove_Vcs,['Fig. 6j',char(10),'V(S_{CS+})'])
+src = box_panel(panel_pos,EncodingModelOutput.delta_r2.AllKernels.remove_Vcs,['Fig. 6j',char(10),'V(S_{CS+})']);
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_6j')
+save_fig('Fig_6j',src)
 
 disp('Generating Fig. 6n ...')
 new_figure(1000,500)
-bar_panel(panel_pos,EncodingModelOutput.pvalues.AllKernels.remove_Vchoice,[0 5],0:1:50,[5 10],['Fig. 6n',char(10),'V(S_{choice})'])
+src = bar_panel(panel_pos,EncodingModelOutput.pvalues.AllKernels.remove_Vchoice,[0 5],0:1:50,[5 10],['Fig. 6n',char(10),'V(S_{choice})']);
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_6n')
+save_fig('Fig_6n',src)
 
 disp('Generating Fig. 6o ...')
 new_figure(1000,500)
-box_panel(panel_pos,EncodingModelOutput.delta_r2.AllKernels.remove_Vchoice,['Fig. 6o',char(10),'V(S_{choice})'])
+src = box_panel(panel_pos,EncodingModelOutput.delta_r2.AllKernels.remove_Vchoice,['Fig. 6o',char(10),'V(S_{choice})']);
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_6o')
+save_fig('Fig_6o',src)
 
-disp('Generating Extended Data Fig. 12b ...')
+disp('Generating Extended Data Fig. 10b ...')
 new_figure(1000,500)
-bar_panel(panel_pos,EncodingModelOutput.pvalues.AllKernels.remove_PIchoice,[0 25],0:5:50,[5 10],['Extended Data Fig. 12b',char(10),'\pi^{choice}'])
+src = bar_panel(panel_pos,EncodingModelOutput.pvalues.AllKernels.remove_PIchoice,[0 25],0:5:50,[5 10],['Extended Data Fig. 10b',char(10),'\pi^{choice}']);
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_ED12b')
+save_fig('Fig_ED10b',src)
 
-disp('Generating Extended Data Fig. 12c ...')
+disp('Generating Extended Data Fig. 10c ...')
 new_figure(1000,500)
-box_panel(panel_pos,EncodingModelOutput.delta_r2.AllKernels.remove_PIchoice,['Extended Data Fig. 12c',char(10),'\pi^{choice}'])
+src = box_panel(panel_pos,EncodingModelOutput.delta_r2.AllKernels.remove_PIchoice,['Extended Data Fig. 10c',char(10),'\pi^{choice}']);
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_ED12c')
-%% Atlas visualizations (Fig. 6h, 6m, Extended Data Fig. 12a)
+save_fig('Fig_ED10c',src)
+%% Atlas visualizations (Fig. 6h, 6m, Extended Data Fig. 10a)
 filename = [atlas_dir,'\allen_subdivisions.tif'];
 warning('off','all')
 tstack  = Tiff(filename);
@@ -155,15 +155,15 @@ cb = struct('Ticks',[0 .5 1],'TickLabels',{{'0','5','10'}},'Label','Significant 
 draw_atlas_row(planes,atlas,brainoutline,ACA,Data,colors,cmap,cb,['Fig. 6m',char(10),'V(S_{choice})']);
 save_fig('Fig_6m')
 
-% Extended Data Fig. 12a (\pi^{choice})
+% Extended Data Fig. 10a (\pi^{choice})
 cmap = cbrewer('seq','Reds',1000,'spline');
 
-disp('Generating Extended Data Fig. 12a ...')
+disp('Generating Extended Data Fig. 10a ...')
 new_figure(2000,500)
 colors = metric_to_colors(pct_sig(Data.pvalues.remove_PIchoice),Data.count,50,cmap);
 cb = struct('Ticks',[0 .5 1],'TickLabels',{{'0','25','50'}},'Label','Significant (%)');
-draw_atlas_row(planes,atlas,brainoutline,ACA,Data,colors,cmap,cb,['Extended Data Fig. 12a',char(10),'\pi^{choice}']);
-save_fig('Fig_ED12a')
+draw_atlas_row(planes,atlas,brainoutline,ACA,Data,colors,cmap,cb,['Extended Data Fig. 10a',char(10),'\pi^{choice}']);
+save_fig('Fig_ED10a')
 %% Stats table
 
 StatsTbl{:,5} = round(StatsTbl{:,5},2);
@@ -182,8 +182,15 @@ function new_figure(w,h)
     figure('Position',[100 100 w h])
 end
 
-function save_figure(folder,name,close_after)
+function save_figure(folder,name,close_after,source)
     saveas(gcf,[folder,'/',name],'png')
+    if nargin > 3
+        if istable(source)
+            writetable(source,[folder,'/Source_',name,'.csv'])
+        else
+            writecell(source,[folder,'/Source_',name,'.csv'])
+        end
+    end
     if close_after
         close(gcf)
     end
@@ -247,16 +254,23 @@ function region_legend_panel(cmap,legendvals,regions)
     hold off
 end
 
-function region_bar_panel(pos,pvals,ES,cutoff,xvals,cmap,ylimits,yticklist,xlimits,ttl)
+function source = region_bar_panel(pos,pvals,ES,cutoff,xvals,cmap,ylimits,yticklist,xlimits,ttl)
     a = pvals;
     b = ES.region_id;
     c = 1:length(ES.region_key);
     ccc = nan(size(c));
     ddd = nan(size(c));
+    nsig = nan(size(c));
     for i = 1:length(c)
-        ccc(i) = sum(a(b==c(i))<=cutoff)/length(a(b==c(i)));
+        nsig(i) = sum(a(b==c(i))<=cutoff);
         ddd(i) = length(a(b==c(i)));
+        ccc(i) = nsig(i)/ddd(i);
     end
+    nnot = ddd-nsig;
+    keys = ES.region_key(:);
+    shown = find(xvals>=xlimits(1) & xvals<=xlimits(2));
+    source = table(keys(shown),nsig(shown)',nnot(shown)', ...
+        'VariableNames',{'Region','Neurons significant','Neurons not significant'});
     subplot(pos(1),pos(2),pos(3:end))
     hold on
     axis square
@@ -278,13 +292,22 @@ function region_bar_panel(pos,pvals,ES,cutoff,xvals,cmap,ylimits,yticklist,xlimi
     hold off
 end
 
-function region_box_panel(pos,dr2,ES,xvals,cmap,xlimits,ylimits,yticklist,ttl)
+function source = region_box_panel(pos,dr2,ES,xvals,cmap,xlimits,ylimits,yticklist,ttl)
     subplot(pos(1),pos(2),pos(3:end))
     hold on
     axis square
-    for i = 1:length(ES.region_key)
+    nregions = length(ES.region_key);
+    sorted_vals = cell(1,nregions);
+    for i = 1:nregions
         vals = dr2(find(ES.region_id==i))*100;
         simpleboxplot(xvals(i),vals,cmap(i,:));
+        sorted_vals{i} = sort(vals(:),'descend');
+    end
+    shown = find(xvals>=xlimits(1) & xvals<=xlimits(2));
+    source = cell(max(cellfun(@numel,sorted_vals(shown)))+1,numel(shown));
+    for j = 1:numel(shown)
+        source{1,j} = ES.region_key{shown(j)};
+        source(2:numel(sorted_vals{shown(j)})+1,j) = num2cell(sorted_vals{shown(j)});
     end
     xlim(xlimits); xticks(xvals)
     ylabel('Corrected ΔR^2 (%)'); ylim(ylimits); yticks(yticklist);

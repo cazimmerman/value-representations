@@ -11,7 +11,7 @@ if ~isfolder(output_dir)
     mkdir(output_dir)
 end
 close_after_save = true;
-save_fig = @(name) save_figure(output_dir,name,close_after_save);
+save_fig = @(name,varargin) save_figure(output_dir,name,close_after_save,varargin{:});
 panel_pos = [1 4 1:3];
 
 cutoff = 0.01+1E-10;
@@ -22,33 +22,33 @@ StatsTbl = table('Size',[0 6],'VariableTypes',{'cell','cell','cell','cell','doub
 % NOTE: "Contra" and "Ipsi" labels are flipped in the .mat file when
 %       compared to the figure captions and manuscript text. The figures
 %       and manuscript text are correct (see Methods section for details).
-%% Statistics for Fig. 2i, Extended Data Fig. 3e
+%% Statistics for Fig. 2i, Extended Data Fig. 2e
 
 rk = EncodingModelOutput.region_key;
 rid = EncodingModelOutput.region_id;
 pairs_action_identity = [7 3; 3 1; 3 2; 3 4; 7 9; 7 10];
 
 StatsTbl = add_chi2_rows(StatsTbl,'2i',rk,rid,EncodingModelOutput.pvalues.movement_ID,pairs_action_identity,cutoff);
-StatsTbl = add_ranksum_rows(StatsTbl,'ED3e',rk,rid,EncodingModelOutput.firing_rate,[7 5]);
-%% Extended Data Fig. 3d, 3e
+StatsTbl = add_ranksum_rows(StatsTbl,'ED2e',rk,rid,EncodingModelOutput.firing_rate,[7 5]);
+%% Extended Data Fig. 2d, 2e
 
 c = 1:length(EncodingModelOutput.region_key);
 cmap = region_cmap();
 xvals = [1,2,3,4,6,7,8,9,11,12];
 legendvals = region_legend_labels(EncodingModelOutput,c);
 
-disp('Generating Extended Data Fig. 3d ...')
+disp('Generating Extended Data Fig. 2d ...')
 new_figure(1000,500)
-yield_panel(panel_pos,EncodingModelOutput,xvals,cmap,['Extended Data Fig. 3d',char(10),'Yield'])
+src = yield_panel(panel_pos,EncodingModelOutput,xvals,cmap,['Extended Data Fig. 2d',char(10),'Yield']);
 region_legend_panel(cmap,legendvals,1:10)
-save_fig('Fig_ED3d')
+save_fig('Fig_ED2d',src)
 
-disp('Generating Extended Data Fig. 3e ...')
+disp('Generating Extended Data Fig. 2e ...')
 new_figure(1000,500)
-region_box_panel(panel_pos,EncodingModelOutput.firing_rate,1,EncodingModelOutput,xvals,cmap,[0 13],[0 70],0:10:70,'Firing rate (sp/s)',['Extended Data Fig. 3e',char(10),'Firing Rates'])
+src = region_box_panel(panel_pos,EncodingModelOutput.firing_rate,1,EncodingModelOutput,xvals,cmap,[0 13],[0 70],0:10:70,'Firing rate (sp/s)',['Extended Data Fig. 2e',char(10),'Firing Rates']);
 region_legend_panel(cmap,legendvals,1:10)
-save_fig('Fig_ED3e')
-%% Fig. 2i, Extended Data Fig. 3g, 3h, 3i, 3j, 3k
+save_fig('Fig_ED2e',src)
+%% Fig. 2i, Extended Data Fig. 2g, 2h, 2i, 2j, 2k
 
 c = 1:length(EncodingModelOutput.region_key);
 cmap = region_cmap();
@@ -56,36 +56,36 @@ xvals = [1,2,3,4,6,7,8,9,11,12];
 legendvals = region_legend_labels(EncodingModelOutput,c);
 bar_panel = @(pos,pvals,ylimits,yticklist,xlimits,ttl) region_bar_panel(pos,pvals,EncodingModelOutput,cutoff,xvals,cmap,ylimits,yticklist,xlimits,ttl);
 
-disp('Generating Extended Data Fig. 3g ...')
+disp('Generating Extended Data Fig. 2g ...')
 new_figure(1000,500)
-bar_panel(panel_pos,EncodingModelOutput.pvalues.cue,[0 100],0:25:100,[0 13],['Extended Data Fig. 3g',char(10),'Go Cue'])
+src = bar_panel(panel_pos,EncodingModelOutput.pvalues.cue,[0 100],0:25:100,[0 13],['Extended Data Fig. 2g',char(10),'Go Cue']);
 region_legend_panel(cmap,legendvals,1:10)
-save_fig('Fig_ED3g')
+save_fig('Fig_ED2g',src)
 
-disp('Generating Extended Data Fig. 3h ...')
+disp('Generating Extended Data Fig. 2h ...')
 new_figure(1000,500)
-bar_panel(panel_pos,EncodingModelOutput.pvalues.movement,[0 100],0:25:100,[0 13],['Extended Data Fig. 3h',char(10),'Movement'])
+src = bar_panel(panel_pos,EncodingModelOutput.pvalues.movement,[0 100],0:25:100,[0 13],['Extended Data Fig. 2h',char(10),'Movement']);
 region_legend_panel(cmap,legendvals,1:10)
-save_fig('Fig_ED3h')
+save_fig('Fig_ED2h',src)
 
-disp('Generating Extended Data Fig. 3i ...')
+disp('Generating Extended Data Fig. 2i ...')
 new_figure(1000,500)
-bar_panel(panel_pos,EncodingModelOutput.pvalues.outcome,[0 100],0:25:100,[0 13],['Extended Data Fig. 3i',char(10),'Outcome'])
+src = bar_panel(panel_pos,EncodingModelOutput.pvalues.outcome,[0 100],0:25:100,[0 13],['Extended Data Fig. 2i',char(10),'Outcome']);
 region_legend_panel(cmap,legendvals,1:10)
-save_fig('Fig_ED3i')
+save_fig('Fig_ED2i',src)
 
-disp('Generating Fig. 2i/Extended Data Fig. 3j ...')
+disp('Generating Fig. 2i/Extended Data Fig. 2j ...')
 new_figure(1000,500)
-bar_panel(panel_pos,EncodingModelOutput.pvalues.movement_ID,[0 100],0:25:100,[0 13],['Fig. 2i/Extended Data Fig. 3j',char(10),'Action-Selective'])
+src = bar_panel(panel_pos,EncodingModelOutput.pvalues.movement_ID,[0 100],0:25:100,[0 13],['Fig. 2i/Extended Data Fig. 2j',char(10),'Action-Selective']);
 region_legend_panel(cmap,legendvals,1:10)
-save_fig('Fig_2i_Fig_ED3j')
+save_fig('Fig_2i_Fig_ED2j',src)
 
-disp('Generating Extended Data Fig. 3k ...')
+disp('Generating Extended Data Fig. 2k ...')
 new_figure(1000,500)
-bar_panel(panel_pos,EncodingModelOutput.pvalues.outcome_ID,[0 100],0:25:100,[0 13],['Extended Data Fig. 3k',char(10),'Outcome-Selective'])
+src = bar_panel(panel_pos,EncodingModelOutput.pvalues.outcome_ID,[0 100],0:25:100,[0 13],['Extended Data Fig. 2k',char(10),'Outcome-Selective']);
 region_legend_panel(cmap,legendvals,1:10)
-save_fig('Fig_ED3k')
-%% Atlas visualizations (Fig. 2e, Extended Data Fig. 3c)
+save_fig('Fig_ED2k',src)
+%% Atlas visualizations (Fig. 2e, Extended Data Fig. 2c)
 filename = [atlas_dir,'\allen_subdivisions.tif'];
 warning('off','all')
 tstack  = Tiff(filename);
@@ -133,13 +133,13 @@ cb = struct('Ticks',.125:.25:.875,'TickLabels',{{'DS-Cau','DS-Int','DS-Ros','NAc
 draw_atlas_row(planes,atlas,brainoutline,ACA,Data,colors,flipud(cmap2),cb,['Fig. 2e',char(10),'Striatal Subregions and Domains']);
 save_fig('Fig_2e')
 
-disp('Generating Extended Data Fig. 3c ...')
+disp('Generating Extended Data Fig. 2c ...')
 new_figure(2000,500)
 colors = metric_to_colors(log10(Data.count)-1,Data.count,2,cmap);
 cb = struct('Ticks',[0 .5 1],'TickLabels',{{'10','100','1000'}},'Label','Neurons');
-draw_atlas_row(planes,atlas,brainoutline,ACA,Data,colors,cmap,cb,['Extended Data Fig. 3c',char(10),'Striatal Coverage from Recordings']);
-save_fig('Fig_ED3c')
-%% Heatmaps (Fig. 5a, 5b, Extended Data Fig. 3b)
+draw_atlas_row(planes,atlas,brainoutline,ACA,Data,colors,cmap,cb,['Extended Data Fig. 2c',char(10),'Striatal Coverage from Recordings']);
+save_fig('Fig_ED2c')
+%% Heatmaps (Fig. 5a, 5b, Extended Data Fig. 2b)
 
 heatmap_fig = 'Heatmaps';
 
@@ -241,8 +241,15 @@ function new_figure(w,h)
     figure('Position',[100 100 w h])
 end
 
-function save_figure(folder,name,close_after)
+function save_figure(folder,name,close_after,source)
     saveas(gcf,[folder,'/',name],'png')
+    if nargin > 3
+        if istable(source)
+            writetable(source,[folder,'/Source_',name,'.csv'])
+        else
+            writecell(source,[folder,'/Source_',name,'.csv'])
+        end
+    end
     if close_after
         close(gcf)
     end
@@ -306,10 +313,12 @@ function region_legend_panel(cmap,legendvals,regions)
     hold off
 end
 
-function yield_panel(pos,ES,xvals,cmap,ttl)
+function source = yield_panel(pos,ES,xvals,cmap,ttl)
     edges = 0.5:1:(length(ES.region_key)-.5);
     x = hist(ES.region_id,edges);
     y = hist(ES.pvalues.not_task_modulated.region_id,edges);
+    source = table(ES.region_key(:),x(:),y(:), ...
+        'VariableNames',{'Region','Neurons significant','Neurons not significant'});
     subplot(pos(1),pos(2),pos(3:end))
     hold on
     axis square
@@ -328,16 +337,21 @@ function yield_panel(pos,ES,xvals,cmap,ttl)
     hold off
 end
 
-function region_bar_panel(pos,pvals,ES,cutoff,xvals,cmap,ylimits,yticklist,xlimits,ttl)
+function source = region_bar_panel(pos,pvals,ES,cutoff,xvals,cmap,ylimits,yticklist,xlimits,ttl)
     a = pvals;
     b = ES.region_id;
     c = 1:length(ES.region_key);
     ccc = nan(size(c));
     ddd = nan(size(c));
+    nsig = nan(size(c));
     for i = 1:length(c)
-        ccc(i) = sum(a(b==c(i))<=cutoff)/length(a(b==c(i)));
+        nsig(i) = sum(a(b==c(i))<=cutoff);
         ddd(i) = length(a(b==c(i)));
+        ccc(i) = nsig(i)/ddd(i);
     end
+    nnot = ddd-nsig;
+    source = table(ES.region_key(:),nsig(:),nnot(:), ...
+        'VariableNames',{'Region','Neurons significant','Neurons not significant'});
     subplot(pos(1),pos(2),pos(3:end))
     hold on
     axis square
@@ -359,13 +373,21 @@ function region_bar_panel(pos,pvals,ES,cutoff,xvals,cmap,ylimits,yticklist,xlimi
     hold off
 end
 
-function region_box_panel(pos,vals_all,scale,ES,xvals,cmap,xlimits,ylimits,yticklist,ylab,ttl)
+function source = region_box_panel(pos,vals_all,scale,ES,xvals,cmap,xlimits,ylimits,yticklist,ylab,ttl)
     subplot(pos(1),pos(2),pos(3:end))
     hold on
     axis square
-    for i = 1:length(ES.region_key)
+    nregions = length(ES.region_key);
+    sorted_vals = cell(1,nregions);
+    for i = 1:nregions
         vals = vals_all(find(ES.region_id==i))*scale;
         simpleboxplot(xvals(i),vals,cmap(i,:));
+        sorted_vals{i} = sort(vals(:),'descend');
+    end
+    source = cell(max(cellfun(@numel,sorted_vals))+1,nregions);
+    for i = 1:nregions
+        source{1,i} = ES.region_key{i};
+        source(2:numel(sorted_vals{i})+1,i) = num2cell(sorted_vals{i});
     end
     xlim(xlimits); xticks(xvals)
     ylabel(ylab); ylim(ylimits); yticks(yticklist);

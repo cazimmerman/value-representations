@@ -11,7 +11,7 @@ if ~isfolder(output_dir)
     mkdir(output_dir)
 end
 close_after_save = true;
-save_fig = @(name) save_figure(output_dir,name,close_after_save);
+save_fig = @(name,varargin) save_figure(output_dir,name,close_after_save,varargin{:});
 panel_pos = [1 4 1:3];
 
 cutoff = 0.01+1E-10;
@@ -27,7 +27,7 @@ end
 % NOTE: "Contra" and "Ipsi" labels are flipped in the .mat file when
 %       compared to the figure captions and manuscript text. The figures
 %       and manuscript text are correct (see Methods section for details).
-%% Statistics for Fig. 2g, 2h, Extended Data Fig. 4a
+%% Statistics for Fig. 2g, 2h, Extended Data Fig. 3a
 
 rk = EncodingModelOutput.region_key;
 rid = EncodingModelOutput.region_id;
@@ -38,20 +38,20 @@ pairs_pallidum = [7 9; 7 10];
 StatsTbl = add_chi2_rows(StatsTbl,'2g',rk,rid,EncodingModelOutput.pvalues.AllKernels.remove_AllValues,pairs_striatum,cutoff);
 StatsTbl = add_chi2_rows(StatsTbl,'2h',rk,rid,EncodingModelOutput.pvalues.AllKernels.remove_AllValues,pairs_cortex,cutoff);
 StatsTbl = add_chi2_rows(StatsTbl,'2h',rk,rid,EncodingModelOutput.pvalues.AllKernels.remove_AllValues,pairs_pallidum,cutoff);
-StatsTbl = add_ranksum_rows(StatsTbl,'ED4a',rk,rid,EncodingModelOutput.delta_r2.AllKernels.remove_AllValues,[7 8]);
-%% Extended Data Fig. 3f
+StatsTbl = add_ranksum_rows(StatsTbl,'ED3a',rk,rid,EncodingModelOutput.delta_r2.AllKernels.remove_AllValues,[7 8]);
+%% Extended Data Fig. 2f
 
 c = 1:length(EncodingModelOutput.region_key);
 cmap = region_cmap();
 xvals = [1,2,3,4,6,7,8,9,11,12];
 legendvals = region_legend_labels(EncodingModelOutput,c);
 
-disp('Generating Extended Data Fig. 3f ...')
+disp('Generating Extended Data Fig. 2f ...')
 new_figure(1000,500)
-region_box_panel(panel_pos,EncodingModelOutput.fit.r2,100,EncodingModelOutput,xvals,cmap,[0 13],[0 30],0:5:30,'R^2 (%)',['Extended Data Fig. 3f',char(10),'Model Performance'])
+src = region_box_panel(panel_pos,EncodingModelOutput.fit.r2,100,EncodingModelOutput,xvals,cmap,[0 13],[0 30],0:5:30,'R^2 (%)',['Extended Data Fig. 2f',char(10),'Model Performance']);
 region_legend_panel(cmap,legendvals,1:10)
-save_fig('Fig_ED3f')
-%% Fig. 2g, 2h, Extended Data Fig. 4a
+save_fig('Fig_ED2f',src)
+%% Fig. 2g, 2h, Extended Data Fig. 3a
 
 c = 1:length(EncodingModelOutput.region_key);
 cmap = region_cmap();
@@ -60,16 +60,16 @@ legendvals = region_legend_labels(EncodingModelOutput,c);
 
 disp('Generating Fig. 2g/h ...')
 new_figure(1000,500)
-region_bar_panel(panel_pos,EncodingModelOutput.pvalues.AllKernels.remove_AllValues,EncodingModelOutput,cutoff,xvals,cmap,[0 30],0:5:50,[0 13],['Fig. 2g/h',char(10),'Action Value'])
+src = region_bar_panel(panel_pos,EncodingModelOutput.pvalues.AllKernels.remove_AllValues,EncodingModelOutput,cutoff,xvals,cmap,[0 30],0:5:50,[0 13],['Fig. 2g/h',char(10),'Action Value']);
 region_legend_panel(cmap,legendvals,1:10)
-save_fig('Fig_2g_Fig_2h')
+save_fig('Fig_2g_Fig_2h',src)
 
-disp('Generating Extended Data Fig. 4a ...')
+disp('Generating Extended Data Fig. 3a ...')
 new_figure(1000,500)
-region_box_panel(panel_pos,EncodingModelOutput.delta_r2.AllKernels.remove_AllValues,100,EncodingModelOutput,xvals,cmap,[0 13],[-.05 .25],-.1:.05:.3,'Corrected ΔR^2 (%)',['Extended Data Fig. 4a',char(10),'Action Value'])
+src = region_box_panel(panel_pos,EncodingModelOutput.delta_r2.AllKernels.remove_AllValues,100,EncodingModelOutput,xvals,cmap,[0 13],[-.05 .25],-.1:.05:.3,'Corrected ΔR^2 (%)',['Extended Data Fig. 3a',char(10),'Action Value']);
 region_legend_panel(cmap,legendvals,1:10)
-save_fig('Fig_ED4a')
-%% Fig. 4c, 4d, 4e, 4f, Extended Data Fig. 8a, 8b, 8c, 8d
+save_fig('Fig_ED3a',src)
+%% Fig. 4c, 4d, 4e, 4f, Extended Data Fig. 7a, 7b, 7c, 7d
 
 c = 1:length(EncodingModelOutput.region_key);
 cmap = region_cmap();
@@ -84,19 +84,19 @@ curve_panel(panel_pos,alphas,pl,cmap,'α_{reward}','Corrected ΔR^2 (%)',['Fig. 
 region_legend_panel(cmap,legendvals,5:8)
 save_fig('Fig_4c')
 
-disp('Generating Extended Data Fig. 8a (top) ...')
+disp('Generating Extended Data Fig. 7a (top) ...')
 new_figure(1000,500)
 pl = curve_stats(EncodingModelOutput,'alpha_reward','remove_ContraValue',c,'real');
-curve_panel(panel_pos,alphas,pl,cmap,'α_{reward}','Real ΔR^2 (%)',['Extended Data Fig. 8a, top',char(10),'Q^{contra}'])
+curve_panel(panel_pos,alphas,pl,cmap,'α_{reward}','Real ΔR^2 (%)',['Extended Data Fig. 7a, top',char(10),'Q^{contra}'])
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_ED8a_top')
+save_fig('Fig_ED7a_top')
 
-disp('Generating Extended Data Fig. 8a (bottom) ...')
+disp('Generating Extended Data Fig. 7a (bottom) ...')
 new_figure(1000,500)
 pl = curve_stats(EncodingModelOutput,'alpha_reward','remove_ContraValue',c,'null');
-curve_panel(panel_pos,alphas,pl,cmap,'α_{reward}','Null ΔR^2 (%)',['Extended Data Fig. 8a, bottom',char(10),'Q^{contra}'])
+curve_panel(panel_pos,alphas,pl,cmap,'α_{reward}','Null ΔR^2 (%)',['Extended Data Fig. 7a, bottom',char(10),'Q^{contra}'])
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_ED8a_bottom')
+save_fig('Fig_ED7a_bottom')
 
 disp('Generating Fig. 4d ...')
 new_figure(1000,500)
@@ -105,19 +105,19 @@ curve_panel(panel_pos,alphas,pl,cmap,'α_{reward}','Corrected ΔR^2 (%)',['Fig. 
 region_legend_panel(cmap,legendvals,5:8)
 save_fig('Fig_4d')
 
-disp('Generating Extended Data Fig. 8b (top) ...')
+disp('Generating Extended Data Fig. 7b (top) ...')
 new_figure(1000,500)
 pl = curve_stats(EncodingModelOutput,'alpha_reward','remove_IpsiValue',c,'real');
-curve_panel(panel_pos,alphas,pl,cmap,'α_{reward}','Real ΔR^2 (%)',['Extended Data Fig. 8b, top',char(10),'Q^{ipsi}'])
+curve_panel(panel_pos,alphas,pl,cmap,'α_{reward}','Real ΔR^2 (%)',['Extended Data Fig. 7b, top',char(10),'Q^{ipsi}'])
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_ED8b_top')
+save_fig('Fig_ED7b_top')
 
-disp('Generating Extended Data Fig. 8b (bottom) ...')
+disp('Generating Extended Data Fig. 7b (bottom) ...')
 new_figure(1000,500)
 pl = curve_stats(EncodingModelOutput,'alpha_reward','remove_IpsiValue',c,'null');
-curve_panel(panel_pos,alphas,pl,cmap,'α_{reward}','Null ΔR^2 (%)',['Extended Data Fig. 8b, bottom',char(10),'Q^{ipsi}'])
+curve_panel(panel_pos,alphas,pl,cmap,'α_{reward}','Null ΔR^2 (%)',['Extended Data Fig. 7b, bottom',char(10),'Q^{ipsi}'])
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_ED8b_bottom')
+save_fig('Fig_ED7b_bottom')
 
 disp('Generating Fig. 4e ...')
 new_figure(1000,500)
@@ -126,19 +126,19 @@ curve_panel(panel_pos,gammas,pl,cmap,'γ_{forget}','Corrected ΔR^2 (%)',['Fig. 
 region_legend_panel(cmap,legendvals,5:8)
 save_fig('Fig_4e')
 
-disp('Generating Extended Data Fig. 8c (top) ...')
+disp('Generating Extended Data Fig. 7c (top) ...')
 new_figure(1000,500)
 pl = curve_stats(EncodingModelOutput,'gamma_forget','remove_ContraValue',c,'real');
-curve_panel(panel_pos,gammas,pl,cmap,'γ_{forget}','Real ΔR^2 (%)',['Extended Data Fig. 8c, top',char(10),'Q^{contra}'])
+curve_panel(panel_pos,gammas,pl,cmap,'γ_{forget}','Real ΔR^2 (%)',['Extended Data Fig. 7c, top',char(10),'Q^{contra}'])
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_ED8c_top')
+save_fig('Fig_ED7c_top')
 
-disp('Generating Extended Data Fig. 8c (bottom) ...')
+disp('Generating Extended Data Fig. 7c (bottom) ...')
 new_figure(1000,500)
 pl = curve_stats(EncodingModelOutput,'gamma_forget','remove_ContraValue',c,'null');
-curve_panel(panel_pos,gammas,pl,cmap,'γ_{forget}','Null ΔR^2 (%)',['Extended Data Fig. 8c, bottom',char(10),'Q^{contra}'])
+curve_panel(panel_pos,gammas,pl,cmap,'γ_{forget}','Null ΔR^2 (%)',['Extended Data Fig. 7c, bottom',char(10),'Q^{contra}'])
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_ED8c_bottom')
+save_fig('Fig_ED7c_bottom')
 
 disp('Generating Fig. 4f ...')
 new_figure(1000,500)
@@ -147,20 +147,20 @@ curve_panel(panel_pos,gammas,pl,cmap,'γ_{forget}','Corrected ΔR^2 (%)',['Fig. 
 region_legend_panel(cmap,legendvals,5:8)
 save_fig('Fig_4f')
 
-disp('Generating Extended Data Fig. 8d (top) ...')
+disp('Generating Extended Data Fig. 7d (top) ...')
 new_figure(1000,500)
 pl = curve_stats(EncodingModelOutput,'gamma_forget','remove_IpsiValue',c,'real');
-curve_panel(panel_pos,gammas,pl,cmap,'γ_{forget}','Real ΔR^2 (%)',['Extended Data Fig. 8d, top',char(10),'Q^{ipsi}'])
+curve_panel(panel_pos,gammas,pl,cmap,'γ_{forget}','Real ΔR^2 (%)',['Extended Data Fig. 7d, top',char(10),'Q^{ipsi}'])
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_ED8d_top')
+save_fig('Fig_ED7d_top')
 
-disp('Generating Extended Data Fig. 8d (bottom) ...')
+disp('Generating Extended Data Fig. 7d (bottom) ...')
 new_figure(1000,500)
 pl = curve_stats(EncodingModelOutput,'gamma_forget','remove_IpsiValue',c,'null');
-curve_panel(panel_pos,gammas,pl,cmap,'γ_{forget}','Null ΔR^2 (%)',['Extended Data Fig. 8d, bottom',char(10),'Q^{ipsi}'])
+curve_panel(panel_pos,gammas,pl,cmap,'γ_{forget}','Null ΔR^2 (%)',['Extended Data Fig. 7d, bottom',char(10),'Q^{ipsi}'])
 region_legend_panel(cmap,legendvals,5:8)
-save_fig('Fig_ED8d_bottom')
-%% Atlas visualizations (Fig. 2f, Extended Data Fig. 4d, 4e)
+save_fig('Fig_ED7d_bottom')
+%% Atlas visualizations (Fig. 2f, Extended Data Fig. 3d, 3e)
 filename = [atlas_dir,'\allen_subdivisions.tif'];
 warning('off','all')
 tstack  = Tiff(filename);
@@ -211,22 +211,22 @@ colors = metric_to_colors(pct_sig(Data.pvalues.remove_AllValues),Data.count,50,c
 draw_atlas_row(planes,atlas,brainoutline,ACA,Data,colors,cmap,cb_pct,['Fig. 2f',char(10),'Action Value']);
 save_fig('Fig_2f')
 
-% Extended Data Fig. 4e (Q^{contra})
+% Extended Data Fig. 3d (Q^{contra})
 cmap = cbrewer('seq','Blues',1000,'spline');
-disp('Generating Extended Data Fig. 4d ...')
+disp('Generating Extended Data Fig. 3d ...')
 new_figure(2000,500)
 colors = metric_to_colors(pct_sig(Data.pvalues.remove_IpsiValue),Data.count,50,cmap);
-draw_atlas_row(planes,atlas,brainoutline,ACA,Data,colors,cmap,cb_pct,['Extended Data Fig. 4d',char(10),'Q^{contra}']);
-save_fig('Fig_ED4d')
+draw_atlas_row(planes,atlas,brainoutline,ACA,Data,colors,cmap,cb_pct,['Extended Data Fig. 3d',char(10),'Q^{contra}']);
+save_fig('Fig_ED3d')
 
-% Extended Data Fig. 4d (Q^{ipsi})
+% Extended Data Fig. 3e (Q^{ipsi})
 cmap = cbrewer('seq','Reds',1000,'spline');
-disp('Generating Extended Data Fig. 4e ...')
+disp('Generating Extended Data Fig. 3e ...')
 new_figure(2000,500)
 colors = metric_to_colors(pct_sig(Data.pvalues.remove_ContraValue),Data.count,50,cmap);
-draw_atlas_row(planes,atlas,brainoutline,ACA,Data,colors,cmap,cb_pct,['Extended Data Fig. 4e',char(10),'Q^{ipsi}']);
-save_fig('Fig_ED4e')
-%% Extended Data Fig. 4b
+draw_atlas_row(planes,atlas,brainoutline,ACA,Data,colors,cmap,cb_pct,['Extended Data Fig. 3e',char(10),'Q^{ipsi}']);
+save_fig('Fig_ED3e')
+%% Extended Data Fig. 3b
 
 cmap = [[86 138 66]/255; ...
         [255 120 0]/255;...
@@ -252,17 +252,17 @@ for i = 1:length(c)
     legendvals{i} = [abbrevs{i},' (',num2str(C),'/',num2str(A),'/',num2str(B),')'];
 end
 
-disp('Generating Extended Data Fig. 4b (top) ...')
+disp('Generating Extended Data Fig. 3b (top) ...')
 new_figure(1000,500)
-subcompartment_box_panel(panel_pos,EncodingModelOutput.delta_r2.AllKernels.remove_IpsiValue,in_region,c,Data,xvals,cmap,abbrevs,[-.1 .3],-.1:.1:.3,['Extended Data Fig. 4b, top',char(10),'Q^{contra}'])
+src = subcompartment_box_panel(panel_pos,EncodingModelOutput.delta_r2.AllKernels.remove_IpsiValue,in_region,c,Data,xvals,cmap,abbrevs,[-.1 .3],-.1:.1:.3,['Extended Data Fig. 3b, top',char(10),'Q^{contra}']);
 subcompartment_legend(cmap,Data,c,ddd,legendvals)
-save_fig('Fig_ED4b_top')
+save_fig('Fig_ED3b_top',src)
 
-disp('Generating Extended Data Fig. 4b (bottom) ...')
+disp('Generating Extended Data Fig. 3b (bottom) ...')
 new_figure(1000,500)
-subcompartment_box_panel(panel_pos,EncodingModelOutput.delta_r2.AllKernels.remove_ContraValue,in_region,c,Data,xvals,cmap,abbrevs,[-.1 .3],-.1:.1:.3,['Extended Data Fig. 4b, bottom',char(10),'Q^{ipsi}'])
+src = subcompartment_box_panel(panel_pos,EncodingModelOutput.delta_r2.AllKernels.remove_ContraValue,in_region,c,Data,xvals,cmap,abbrevs,[-.1 .3],-.1:.1:.3,['Extended Data Fig. 3b, bottom',char(10),'Q^{ipsi}']);
 subcompartment_legend(cmap,Data,c,ddd,legendvals)
-save_fig('Fig_ED4b_bottom')
+save_fig('Fig_ED3b_bottom',src)
 %% Stats table
 
 StatsTbl{:,5} = round(StatsTbl{:,5},2);
@@ -281,8 +281,15 @@ function new_figure(w,h)
     figure('Position',[100 100 w h])
 end
 
-function save_figure(folder,name,close_after)
+function save_figure(folder,name,close_after,source)
     saveas(gcf,[folder,'/',name],'png')
+    if nargin > 3
+        if istable(source)
+            writetable(source,[folder,'/Source_',name,'.csv'])
+        else
+            writecell(source,[folder,'/Source_',name,'.csv'])
+        end
+    end
     if close_after
         close(gcf)
     end
@@ -362,16 +369,23 @@ function subcompartment_legend(cmap,Data,c,ddd,legendvals)
     hold off
 end
 
-function region_bar_panel(pos,pvals,ES,cutoff,xvals,cmap,ylimits,yticklist,xlimits,ttl)
+function source = region_bar_panel(pos,pvals,ES,cutoff,xvals,cmap,ylimits,yticklist,xlimits,ttl)
     a = pvals;
     b = ES.region_id;
     c = 1:length(ES.region_key);
     ccc = nan(size(c));
     ddd = nan(size(c));
+    nsig = nan(size(c));
     for i = 1:length(c)
-        ccc(i) = sum(a(b==c(i))<=cutoff)/length(a(b==c(i)));
+        nsig(i) = sum(a(b==c(i))<=cutoff);
         ddd(i) = length(a(b==c(i)));
+        ccc(i) = nsig(i)/ddd(i);
     end
+    nnot = ddd-nsig;
+    keys = ES.region_key(:);
+    shown = find(xvals>=xlimits(1) & xvals<=xlimits(2));
+    source = table(keys(shown),nsig(shown)',nnot(shown)', ...
+        'VariableNames',{'Region','Neurons significant','Neurons not significant'});
     subplot(pos(1),pos(2),pos(3:end))
     hold on
     axis square
@@ -393,13 +407,22 @@ function region_bar_panel(pos,pvals,ES,cutoff,xvals,cmap,ylimits,yticklist,xlimi
     hold off
 end
 
-function region_box_panel(pos,vals_all,scale,ES,xvals,cmap,xlimits,ylimits,yticklist,ylab,ttl)
+function source = region_box_panel(pos,vals_all,scale,ES,xvals,cmap,xlimits,ylimits,yticklist,ylab,ttl)
     subplot(pos(1),pos(2),pos(3:end))
     hold on
     axis square
-    for i = 1:length(ES.region_key)
+    nregions = length(ES.region_key);
+    sorted_vals = cell(1,nregions);
+    for i = 1:nregions
         vals = vals_all(find(ES.region_id==i))*scale;
         simpleboxplot(xvals(i),vals,cmap(i,:));
+        sorted_vals{i} = sort(vals(:),'descend');
+    end
+    shown = find(xvals>=xlimits(1) & xvals<=xlimits(2));
+    source = cell(max(cellfun(@numel,sorted_vals(shown)))+1,numel(shown));
+    for j = 1:numel(shown)
+        source{1,j} = ES.region_key{shown(j)};
+        source(2:numel(sorted_vals{shown(j)})+1,j) = num2cell(sorted_vals{shown(j)});
     end
     xlim(xlimits); xticks(xvals)
     ylabel(ylab); ylim(ylimits); yticks(yticklist);
@@ -410,15 +433,25 @@ function region_box_panel(pos,vals_all,scale,ES,xvals,cmap,xlimits,ylimits,ytick
     hold off
 end
 
-function subcompartment_box_panel(pos,dr2,in_region,c,Data,xvals,cmap,abbrevs,ylimits,yticklist,ttl)
+function source = subcompartment_box_panel(pos,dr2,in_region,c,Data,xvals,cmap,abbrevs,ylimits,yticklist,ttl)
     subplot(pos(1),pos(2),pos(3:end));
     hold on
     axis square
+    sorted_vals = cell(1,length(c));
+    plotted = false(1,length(c));
     for i = 1:length(c)
         vals = dr2(in_region(i))*100;
         if length(vals)>=5
             simpleboxplot(xvals(i),vals,cmap(Data.group(c(i)),:));
+            sorted_vals{i} = sort(vals(:),'descend');
+            plotted(i) = true;
         end
+    end
+    shown = find(plotted);
+    source = cell(max(cellfun(@numel,sorted_vals(shown)))+1,numel(shown));
+    for j = 1:numel(shown)
+        source{1,j} = abbrevs{shown(j)};
+        source(2:numel(sorted_vals{shown(j)})+1,j) = num2cell(sorted_vals{shown(j)});
     end
     xlim([0 xvals(end)+1]); xticks(xvals)
     ylabel('Corrected ΔR^2 (%)'); ylim(ylimits); yticks(yticklist);
