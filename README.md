@@ -1,10 +1,8 @@
 # Code related to the paper "VTA dopamine neuron activity produces spatially organized stimulus and action value representations through conditioned reinforcement"
 
-
 This repository contains:
 - Code to fit encoding models to the Neuropixels data in the paper (designed for Princeton computing clusters)
 - Code to generate the encoding model figures in the paper
-
 
 The figure code requires the following MATLAB toolboxes:
 - Statistics and Machine Learning Toolbox
@@ -22,8 +20,6 @@ The encoding model code requires the following packages:
 - glmnet-matlab (https://github.com/junyangq/glmnet-matlab)
 - raisedCosineBasis (https://github.com/pillowlab/raisedCosineBasis)
 
-
-Data and atlas files: Coming soon
-
+Data: https://doi.org/10.6084/m9.figshare.35125936
 
 bioRxiv: https://doi.org/10.1101/2025.11.04.685995
